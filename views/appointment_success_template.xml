@@ -1,0 +1,11 @@
+<odoo>
+
+<template id="appointment_success_template" name="Appointment Success">
+    <section class="container mt-5">
+        <h2>Appointment Booked Successfully</h2>
+        <p>Thank you for booking an appointment with us. We will get back to you shortly.</p>
+    </section>
+    
+</template>
+
+</odoo>

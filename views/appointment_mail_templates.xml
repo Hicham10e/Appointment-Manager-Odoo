@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="appointment_confirmation_email" model="mail.template">
+        <field name="name">Appointment Confirmation Email</field>
+        <field name="model_id" ref="model_appointment_appointment"/>
+        <field name="subject">Your Appointment is Confirmed</field>
+        <field name="email_from">${(user.email or 'info@example.com')}</field>
+        <field name="email_to">${object.email}</field>
+
+        <field name="body_html">
+            <![CDATA[
+                <p>Hello ${object.name},</p>
+                <p>Your appointment has been successfully booked.</p>
+                <p><b>Service:</b> ${object.service_id.name}</p>
+                <p><b>Date:</b> ${object.date_appointment}</p>
+                <p>Thank you for choosing us.</p>
+            ]]>
+        </field>
+    </record>
+</odoo>

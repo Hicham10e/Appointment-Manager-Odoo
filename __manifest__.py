@@ -1,0 +1,23 @@
+{
+    'name': 'Apointment Manager',
+    'version': '1.0',
+    'depends': ['base', 'website'],
+    'author': 'Mohamed Hicham',
+    'category': '',
+    'summary': '',
+    'data': [
+        'security/appointment_security.xml',
+        'security/ir.model.access.csv',
+        'views/base_menu.xml',
+        'views/service_view.xml',
+        'views/appointment_view.xml',
+        'views/appointment_mail_templates.xml',
+        'views/staff_view.xml',
+        'views/appointments_template.xml',
+        'views/appointment_success_template.xml',
+        'reports/appointment_ticket_template.xml',
+    ],
+    'images': ['static/description/icon.png'],
+    'installable': True,
+    'application': True,
+}

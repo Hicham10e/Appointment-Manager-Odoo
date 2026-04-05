@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Groups -->
+  <record id="group_appointment_manager" model="res.groups">
+    <field name="name">Appointment / Manager</field>
+  </record>
+
+  <record id="group_appointment_staff" model="res.groups">
+    <field name="name">Appointment / Staff</field>
+  </record>
+
+
+
+  
+
+</odoo>

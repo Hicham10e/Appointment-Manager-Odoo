@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<record id="appointment_appointment_tree_view" model="ir.ui.view">
+    <field name="name">appointment.appointment.tree</field>
+    <field name="model">appointment.appointment</field>
+    <field name="arch" type="xml">
+        <tree class="header-one" string="Services" multi_edit="1" edit='1' create='1' delete='1'>
+            <field name="customer_name"/>
+            <field name="appointment_date"/>
+            <field name="service_id"/>
+            <field name="notes" optional='1'/>
+            <field name="status" />
+            <field name="phone_number" />
+            <field name="email"  />
+        </tree>
+    </field>
+</record>
+
+<record id="appointment_appointment_tree_search" model="ir.ui.view">
+    <field name="name">appointment.search</field>
+    <field name="model">appointment.appointment</field>
+    <field name="arch" type="xml">
+        <search string="Appointment">
+    <field name="customer_name" string="CustomerName"/>
+      <filter name="status_scheduled" string="Scheduled" domain="[('status', '=', 'scheduled')]"/>
+      <filter name="status_completed" string="Completed" domain="[('status', '=', 'completed')]"/>
+      <filter name="status_cancelled" string="Cancelled" domain="[('status', '=', 'canceled')]"/>
+      <filter name="is_upcoming" string="Upcoming Appointments" domain="[('appointment_date', '&gt;=', context_today())]" />
+      <filter name="is_past" string="Past Appointments" domain="[('appointment_date', '&lt;', context_today())]" />
+
+      <filter name="Group" string="group by status"  context="{'group_by':'status'}" /> 
+      
+        </search>
+
+    </field>
+</record>
+
+
+<record id="appointment_appointment_form_view" model="ir.ui.view">
+    <field name="name">appointment.appointment.form</field>
+    <field name="model">appointment.appointment</field>
+    <field name="arch" type="xml">
+        <form string="Appointment">
+            <sheet>
+
+            <div class="oe_title">
+                <label for="customer_name"/>
+                <h1>
+                <field name="customer_name" />
+                </h1>
+          
+            </div>
+            <group>
+                <group string="Appointment Details">
+                    <field name="appointment_date" />
+                    <field name="service_id"/>
+                    <field name="status" widget="statusbar" statusbar="scheduled,completed,cancelled" options="{'clickable': 1 }"/>
+                </group>
+                <group string="Contact Information">
+                    <field name="phone_number"/>
+                    <field name="email"/>
+                </group>
+                <group string="Additional Notes">
+                    <field name="notes"/>
+                </group>
+           
+                </group>
+            </sheet>
+        </form>
+    </field>
+
+</record>
+
+
+  <record id="appointment_appointment_kanban_view" model="ir.ui.view">
+    <field name="name">appointment.appointment.kanban</field>
+    <field name="model">appointment.appointment</field>
+    <field name="arch" type="xml">
+      <kanban class="o_kanban_small_column" default_group_by="status" colors="blue:status=='scheduled',green:status=='completed',red:status=='canceled'">
+
+      <field name="customer_name" />
+      <field name="status" />
+        <field name="service_id" />
+        <field name="phone_number" />
+        <field name="email" />
+
+<templates>
+  <t t-name="kanban-box">
+    <div class="o_kanban_record">
+
+      <strong>
+        <t t-esc="record.customer_name.value or 'Unnamed'"/>
+      </strong>
+
+      <div>
+        <t t-esc="record.service_id.value or ''"/>
+      </div>
+
+      <div>
+        <t t-esc="record.phone_number.value or ''"/>
+      </div>
+
+      <div>
+        <t t-esc="record.email.value or ''"/>
+      </div>
+<div class="d-flex justify-content-between">
+    <button type="object" name="action_scheduled" class="btn btn-success btn-sm mt-2 " >
+        Mark as Scheduled 
+    </button>
+    <button type="object" class="btn btn-primary btn-sm mt-2" name="action_completed">
+        Mark as completed 
+    </button>
+    <button type="object" class="btn btn-danger btn-sm mt-2" name="action_canceled">
+        Mark as Canceled
+        </button>
+        </div>
+
+    </div>
+
+  </t>
+</templates>
+
+      </kanban>
+    </field>
+  </record>
+
+
+<record id="view_appointment_calendar" model="ir.ui.view">
+    <field name="name">appointment.calendar</field>
+    <field name="model">appointment.appointment</field>
+    <field name="arch" type="xml">
+        <calendar
+            string="Appointments Calendar"
+            date_start="appointment_date"
+            color="service_id">
+
+            <field name="customer_name"/>
+            <field name="service_id"/>
+            <field name="appointment_date"/>
+        </calendar>
+    </field>
+</record>
+
+<record id="appointment_appointment_action" model="ir.actions.act_window">
+    <field name="name">Appointments</field>
+    <field name="res_model">appointment.appointment</field>
+    <field name="view_mode">tree,form,kanban,calendar</field>
+    <field name="help" type="html">
+        <p class="oe_view_nocontent_create">
+            Click to schedule a new appointment.
+        </p>
+    </field>
+
+</record>
+
+
+
+</odoo>

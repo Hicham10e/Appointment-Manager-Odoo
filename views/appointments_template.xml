@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="appointment_form_template" name="Appointment Form">
+        <section class="container mt-5">
+            <h2>Book an Appointment</h2>
+
+            <form action="/create_appointment" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div>
+                    <label>Name</label>
+                    <input type="text" name="name" required="required"/>
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" required="required"/>
+                </div>
+
+                <div>
+                    <label>Service</label>
+                    <input type="text" name="service" required="required"/>
+                </div>
+
+                <div>
+                    <label>Date</label>
+                    <input type="date" name="date" required="required"/>
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+    </template>
+</odoo>

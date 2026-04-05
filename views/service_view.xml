@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+<record id="appointment_service_tree_view" model="ir.ui.view">
+    <field name="name">appointment.service.tree</field>
+    <field name="model">appointment.service</field>
+    <field name="arch" type="xml">
+        <tree class="header-one" string="Services" multi_edit="1" edit='1' create='1' delete='1'>
+            <field name="name"/>
+            <field name="duration"/>
+            <field name="price"/>
+            <field name="description" optional='1'/>
+        </tree>
+    </field>
+</record>
+
+<record id="appointment_service_form_view" model="ir.ui.view">
+    <field name="name">appointment.service.form</field>
+    <field name="model">appointment.service</field>
+    <field name="arch" type="xml">
+        <form string="Service">
+            <sheet>
+
+            <div class="oe_title">
+                <label for="name"/>
+                <h1>
+                <field name="name" />
+                </h1>
+          
+            </div>
+            <group>
+                <group string="Service Details">
+                    <field name="duration" />
+                    <field name="price"/>
+                  
+                </group>
+                <group string="Service Description">
+                    <field name="description"/>
+                </group>
+           
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="appointment_service_action" model="ir.actions.act_window">
+    <field name="name">Services</field>
+    <field name="res_model">appointment.service</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+        <p class="oe_view_nocontent_create">
+            Click to create a new service.
+        </p>
+    </field>
+</record>
+
+
+    
+
+
+</odoo>

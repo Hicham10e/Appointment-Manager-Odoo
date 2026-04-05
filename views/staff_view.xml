@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+<record id="appointment_staff_tree_view" model="ir.ui.view">
+    <field name="name">appointment.staff.tree</field>
+    <field name="model">appointment.staff</field>
+    <field name="arch" type="xml">
+        <tree class="header-one" string="Staff" multi_edit="1" edit='1' create='1' delete='1'>
+            <field name="name"/>
+            <field name="role"/>
+            <field name="service" string='Service'/>
+        </tree>
+    </field>
+</record>
+
+<record id="appointment_staff_form_view" model="ir.ui.view">
+    <field name="name">appointment.staff.form</field>
+    <field name="model">appointment.staff</field>
+    <field name="arch" type="xml">
+        <form string="Staff">
+            <sheet>
+
+            <div class="oe_title">
+                <label for="name"/>
+                <h1>
+                <field name="name" />
+                </h1>
+          
+            </div>
+            <group>
+                <group string="Staff Details">
+                    <field name="role" />
+                    <field name="service" string='Service'/>
+                  
+                </group>
+           <group string="Contact Information">
+            <field name="phone_number" />
+            <field name="email" />
+           </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="appointment_staff_action" model="ir.actions.act_window">
+    <field name="name">Staff</field>
+    <field name="res_model">appointment.staff</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+        <p class="oe_view_nocontent_create">
+            Click to add a new staff member.
+        </p>
+    </field>
+</record>
+
+<menuitem
+    id="Staff_menu"  
+    name="Staff"
+    parent="Appointment_Manager_menu"
+    action="appointment_staff_action" 
+    groups="appointment_manager.group_appointment_manager"
+    />
+
+</odoo>

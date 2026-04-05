@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="appointment_ticket_report" model="ir.actions.report">
+        <field name="name">Appointment Ticket Report</field>
+        <field name="model">appointment.appointment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_appointment_appointment"/>
+        <field name="binding_type">report</field>
+        <field name="report_name">appointment_manager.appointment_ticket_template</field>
+
+    </record>
+
+
+  <template id="appointment_ticket_template">
+    <t t-call="web.external_layout">
+        <t t-foreach="docs" t-as="doc">
+        <main>
+            <div class="page">
+                <h2 style="text-align:center; margin-top: 20px;">Appointment Ticket</h2>
+
+                <div style="margin-top: 40px; font-size: 14px;">
+                    <p><strong>Customer Name:</strong> <span t-field="doc.customer_name"/></p>
+                    <p><strong>Service:</strong> <span t-field="doc.service_id"/></p>
+                    <p><strong>Date and Time:</strong> <span t-field="doc.appointment_date"/></p>
+                    <p><strong>Status:</strong> <span t-field="doc.status"/></p>
+                    <p><strong>Contact Email:</strong> <span t-field="doc.email"/></p>
+                    <p><strong>Contact Phone:</strong> <span t-field="doc.phone_number"/></p>
+                </div>
+            </div>
+        </main>
+        </t>
+    </t>
+</template>
+
+
+</odoo>

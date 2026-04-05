@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<menuitem
+    id="Appointment_Manager_menu"
+    name="Appointment Manager"
+    />
+
+
+
+<menuitem
+    id="Services_menu" 
+    name="Services"
+    parent="Appointment_Manager_menu"
+    action="appointment_service_action"
+    groups="appointment_manager.group_appointment_manager"
+     /> 
+
+
+<menuitem
+    id="Appointments_menu"  
+    name="Appointments"
+    parent="Appointment_Manager_menu"
+    action="appointment_appointment_action"
+    
+    />
+
+
+
+</odoo>
